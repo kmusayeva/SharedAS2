@@ -14,9 +14,8 @@
 #' @return saves the plot to the file named \code{obj_name}
 #'
 #' @examples
-
-#obj <- readRDS("../figures/penicilin_uniform.rds")
-#rmse_boxplot(obj, plot_name="penicilin_uniform", start = 4, end = 7, width = 3.5, height = 2, is_mch = FALSE)
+#'obj <- readRDS("../figures/penicilin_uniform.rds")
+#'rmse_boxplot(obj, plot_name="penicilin_uniform", start = 4, end = 7, width = 3.5, height = 2, is_mch = FALSE)
 
 rmse_boxplot <- function(obj, plot_name=NULL, start=NULL, end=NULL, width=NULL, height=NULL, is_mch = FALSE) {
 

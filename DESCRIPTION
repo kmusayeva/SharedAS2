@@ -1,7 +1,7 @@
 Package: SharedAS
 Type: Package
 Title: Shared active subspace for multi-variate vector-valued functions
-Version: 0.1.0
+Version: 2.0
 Author: Khadija Musayeva, Mickael Binois
 Maintainer: Khadija Musayeva <khmusayeva@gmail.com>
 Description: Implements several baseline methods to compute a shared active subspace for multi-variate vector-valued functions. It also provides the implementation of the method of Zahm, O., P. G. Constantine, C. Prieur, and Y. M. Marzouk (2020). Gradient-based dimension reduction of multivariate vector-valued functions. SIAM Journal on Scientific Computing 42 (1), A534–A558.
@@ -9,4 +9,4 @@ License: GPL-2
 Encoding: UTF-8
 LazyData: true
 Imports: cpc, geigen, ggplot2, mvtnorm, numDeriv, pracma, RRembo, stats, tidyr, dplyr
-RoxygenNote: 7.3.1
+RoxygenNote: 7.3.3

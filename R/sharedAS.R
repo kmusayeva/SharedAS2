@@ -33,88 +33,78 @@
 #' @export
 #'
 #' @examples
-
-###-------------car side impact
-fn <- problem_car_side_impact
-input_dim <- 7
-num_obj <- 11
-nexps <- 30
-#Sigma <- rWishart(1, df=input_dim+1, diag(input_dim))[,,1]
-#Sigma <- diag(diag(Sigma))
-# distr <- list(name = "norm", n = 1000, sigma=Sigma)
-#distr <- list(name = "norm", n = 1000)
-#distr <- list(name="unif", n=1000)
-distr <- list(name="unif", n=1000)
-SharedAS(
-  fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
-  methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"),
-  nexps = nexps, is_norm = TRUE, seed = 126, params = NULL
-)
-
-
-###-------------marine design
-fn <- problem_marinedes
-input_dim <- 6
-num_obj <- 3
-nexps <- 30
-#Sigma <- rWishart(1, df=input_dim+1, diag(input_dim))[,,1]
-#Sigma <- diag(diag(Sigma))
-#distr <- list(name = "norm", n = 1000, sigma=Sigma)
-#distr <- list(name = "norm", n = 1000)
-distr <- list(name="unif", n=1000)
-SharedAS(
-  fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
-  methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"),
-  nexps = nexps, is_norm = TRUE, seed = 126, params = NULL
-  )
-
-
-###-------------penicillin production
-fn <- problem_penicillin
-input_dim <- 7
-num_obj <- 5
-nexps <- 30
-# distr <- list(name = "norm", n = 1000)
-params <- list(t = 100, returnCST = TRUE)
-distr <- list(name="unif", n=1000)
-SharedAS(
-  fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
-  methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"), nexps = nexps,
-  is_norm = TRUE, seed = 126, params = params
-  )
-
-
-###-------------switch ripple
-fn <- problem_switch_ripple
-input_dim <- 8
-num_obj <- 5 # if returCST=TRUE, then numb_obj=10 otherwise 5
-#distr <- list(name = "norm", n = 1000)
-nexps <- 30
-params <- list(returnCST = FALSE)
-distr <- list(name="unif", n=1000)
-SharedAS(
-  fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
-  methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"), nexps = nexps,
-  is_norm = TRUE, seed = 126, params = params
-)
-
-###----------synthetic problem
-A <- apply(selectA(3, 3), c(1, 2), signif, digits = 2)
-B <- apply(selectA(3, 3), c(1, 2), signif, digits = 2)
-fn <- problem_synthetic
-input_dim <- 3
-num_obj <- 2
-nexps <- 30
-#distr <- list(name = "norm", n = 1000)
-distr <- list(name = "unif", n = 1000)
-SharedAS(
-  fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
-  methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"), nexps = nexps,
-  is_norm = TRUE, seed = 126, params=list(A=A, B=B)
-)
+#' fn <- problem_car_side_impact
+#' input_dim <- 7
+#' num_obj <- 11
+#' nexps <- 30
+#' #Sigma <- rWishart(1, df=input_dim+1, diag(input_dim))[,,1]
+#' #Sigma <- diag(diag(Sigma))
+#' # distr <- list(name = "norm", n = 1000, sigma=Sigma)
+#' #distr <- list(name = "norm", n = 1000)
+#' #distr <- list(name="unif", n=1000)
+#' distr <- list(name="unif", n=1000)
+#' SharedAS(
+#'   fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
+#'   methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"),
+#'   nexps = nexps, is_norm = TRUE, seed = 126, params = NULL
+#' )
+#'
+#' fn <- problem_marinedes
+#' input_dim <- 6
+#' num_obj <- 3
+#' nexps <- 30
+#' #Sigma <- rWishart(1, df=input_dim+1, diag(input_dim))[,,1]
+#' #Sigma <- diag(diag(Sigma))
+#' #distr <- list(name = "norm", n = 1000, sigma=Sigma)
+#' #distr <- list(name = "norm", n = 1000)
+#' distr <- list(name="unif", n=1000)
+#' SharedAS(
+#'   fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
+#'   methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"),
+#'   nexps = nexps, is_norm = TRUE, seed = 126, params = NULL
+#'   )
+#'
+#' fn <- problem_penicillin
+#' input_dim <- 7
+#' num_obj <- 5
+#' nexps <- 30
+#' # distr <- list(name = "norm", n = 1000)
+#' params <- list(t = 100, returnCST = TRUE)
+#' distr <- list(name="unif", n=1000)
+#' SharedAS(
+#'   fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
+#'   methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"), nexps = nexps,
+#'   is_norm = TRUE, seed = 126, params = params
+#'   )
+#'
+#' fn <- problem_switch_ripple
+#' input_dim <- 8
+#' num_obj <- 5 # if returCST=TRUE, then numb_obj=10 otherwise 5
+#' #distr <- list(name = "norm", n = 1000)
+#' nexps <- 30
+#' params <- list(returnCST = FALSE)
+#' distr <- list(name="unif", n=1000)
+#' SharedAS(
+#'   fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
+#'   methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"), nexps = nexps,
+#'   is_norm = TRUE, seed = 126, params = params
+#' )
+#'
+#' A <- apply(selectA(3, 3), c(1, 2), signif, digits = 2)
+#' B <- apply(selectA(3, 3), c(1, 2), signif, digits = 2)
+#' fn <- problem_synthetic
+#' input_dim <- 3
+#' num_obj <- 2
+#' nexps <- 30
+#' #distr <- list(name = "norm", n = 1000)
+#' distr <- list(name = "unif", n = 1000)
+#' SharedAS(
+#'   fn = fn, distr = distr, input_dim = input_dim, num_obj = num_obj,
+#'   methods = c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm"), nexps = nexps,
+#'   is_norm = TRUE, seed = 126, params=list(A=A, B=B)
+#' )
 
 
-###-------------Entry point
 SharedAS <- function(fn, grads = NULL, X = NULL, distr = list(name = "norm", n = 1000), input_dim, num_obj, start_dim = NULL, end_dim = NULL, methods = NULL, nexps = 1, is_norm = TRUE, seed = 126, params = NULL) {
 
   all_methods <- c("AG", "LP", "MCH", "SSPD", "SEE", "FG", "Zahm")
