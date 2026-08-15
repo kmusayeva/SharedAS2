@@ -4,7 +4,7 @@ SharedAS is an R package that computes a shared active subspace for multi-variat
 
 ## Package Details
 
-- **Version**: 0.1.0
+- **Version**: 2.0
 - **Author**: Khadija Musayeva, Mickael Binois
 - **Maintainer**: Khadija Musayeva <khmusayeva@gmail.com>
 - **License**: GPLv2
